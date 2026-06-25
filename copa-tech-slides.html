@@ -2,11 +2,24 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Revolução Invisível do Gramado</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
+  /* Configuração de página para impressão/PDF em formato Paisagem */
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+  
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: #1a1a1a;
+  }
+
+  /* Paleta de Cores do Projeto original */
   :root {
     --off-white: #F2F0EB;
     --dark-navy: #0D1B2A;
@@ -15,98 +28,61 @@
     --gold: #D4A017;
     --mid-gray: #6B7280;
     --light-border: #D9D4C8;
-    --glass: rgba(255,255,255,0.06);
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'Space Grotesk', sans-serif;
-    background: #1a1a1a;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 32px;
-    padding: 48px 24px;
-  }
-
-  .deck-label {
-    color: #555;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: -16px;
-  }
-
-  /* === SLIDE BASE === */
+  /* === SLIDE BASE (Dimensões exatas A4 Paisagem) === */
   .slide {
-    width: min(1280px, 100vw);
-    height: auto;
-    aspect-ratio: 16 / 4;
+    width: 297mm;
+    height: 210mm;
     position: relative;
+    page-break-after: always;
     overflow: hidden;
-    flex-shrink: 0;
-    box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+    background: var(--off-white);
   }
 
   .slide-number {
     position: absolute;
-    bottom: 24px;
-    right: 32px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 2px;
-    opacity: 0.4;
+    bottom: 15mm;
+    right: 20mm;
+    font-family: monospace;
+    font-size: 11pt;
+    opacity: 0.5;
   }
 
   /* ===== SLIDE 1 — CAPA ===== */
   #s1 {
     background: var(--dark-navy);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  #s1 .bg-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(143,209,79,0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(143,209,79,0.05) 1px, transparent 1px);
-    background-size: 60px 60px;
   }
 
   #s1 .accent-line {
     position: absolute;
     left: 0; top: 0; bottom: 0;
     width: 6px;
-    background: linear-gradient(to bottom, var(--lime), transparent);
+    background: var(--lime);
   }
 
   #s1 .inner {
-    position: relative;
-    z-index: 2;
+    position: absolute;
+    top: 30%;
+    left: 10%;
+    right: 10%;
     text-align: center;
-    max-width: 860px;
-    padding: 0 40px;
   }
 
   #s1 .eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
+    font-family: monospace;
+    font-size: 13pt;
     letter-spacing: 5px;
     text-transform: uppercase;
     color: var(--lime);
-    margin-bottom: 28px;
+    margin-bottom: 20px;
   }
 
   #s1 h1 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 80px;
-    line-height: 1.05;
+    font-size: 42pt;
     color: #fff;
-    margin-bottom: 28px;
+    margin-bottom: 20px;
+    font-weight: bold;
   }
 
   #s1 h1 em {
@@ -115,1175 +91,477 @@
   }
 
   #s1 .subtitle {
-    font-size: 17px;
-    color: rgba(255,255,255,0.55);
-    line-height: 1.7;
-    max-width: 680px;
-    margin: 0 auto 48px;
-    font-weight: 300;
-  }
-
-  #s1 .tags {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
+    font-size: 16pt;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto 30px;
   }
 
   #s1 .tag {
-    border: 1px solid rgba(143,209,79,0.3);
-    color: rgba(255,255,255,0.5);
-    font-size: 11px;
+    display: inline-block;
+    border: 1px solid rgba(143,209,79,0.4);
+    color: rgba(255,255,255,0.6);
+    font-size: 11pt;
     letter-spacing: 2px;
     padding: 6px 14px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: monospace;
     text-transform: uppercase;
+    margin: 0 5px;
   }
 
-  #s1 .slide-number { color: rgba(255,255,255,0.2); }
+  #s1 .slide-number { color: rgba(255,255,255,0.4); }
 
   /* ===== SLIDE 2 — ECOSSISTEMA ===== */
-  #s2 {
-    background: var(--off-white);
-    display: flex;
-    flex-direction: column;
-    padding: 56px 64px;
-  }
-
-  #s2 .slide-header {
-    margin-bottom: 40px;
-  }
-
-  #s2 .section-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+  #s2 { padding: 20mm; }
+  .slide-header { margin-bottom: 15mm; }
+  .section-tag {
+    font-family: monospace;
+    font-size: 11pt;
     letter-spacing: 4px;
     text-transform: uppercase;
-    color: var(--lime);
-    margin-bottom: 10px;
+    color: #4B5563;
+    margin-bottom: 5px;
     display: block;
   }
+  h2 { font-size: 28pt; color: var(--dark-navy); margin: 0; font-weight: bold; }
 
-  #s2 h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 42px;
-    color: var(--dark-navy);
-    line-height: 1.1;
+  .tiles-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 15px 0;
   }
-
-  #s2 .tiles {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    flex: 1;
-  }
-
-  #s2 .tile {
+  .tile-cell {
+    width: 33.33%;
     background: var(--dark-navy);
-    padding: 36px 32px;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    overflow: hidden;
+    padding: 25px;
+    vertical-align: top;
+    color: #fff;
   }
-
-  #s2 .tile::before {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--lime);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-  }
-
-  #s2 .tile:hover::before { transform: scaleX(1); }
-
-  #s2 .tile-icon {
-    width: 52px; height: 52px;
-    background: rgba(143,209,79,0.1);
-    border: 1px solid rgba(143,209,79,0.25);
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 24px;
-    color: var(--lime);
-    font-size: 22px;
-  }
-
-  #s2 .tile-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 3px;
+  .tile-label {
+    font-family: monospace;
+    font-size: 10pt;
+    letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--lime);
     margin-bottom: 10px;
   }
-
-  #s2 .tile h3 {
-    font-size: 20px;
-    font-weight: 600;
-    color: #fff;
-    margin-bottom: 14px;
-  }
-
-  #s2 .tile p {
-    font-size: 14px;
-    color: rgba(255,255,255,0.5);
-    line-height: 1.7;
-    font-weight: 300;
-  }
+  .tile-cell h3 { font-size: 18pt; margin: 0 0 10px 0; color: #fff; }
+  .tile-cell p { font-size: 12pt; color: rgba(255,255,255,0.6); line-height: 1.6; margin: 0; }
 
   /* ===== SLIDE 3 — BOLA INTELIGENTE ===== */
-  #s3 {
-    background: var(--off-white);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  #s3 .split-table {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
   }
-
-  #s3 .left-panel {
+  .left-panel {
+    width: 40%;
     background: var(--dark-navy);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 60px 48px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  #s3 .left-panel::after {
-    content: '';
-    position: absolute;
-    width: 400px; height: 400px;
-    border-radius: 50%;
-    border: 60px solid rgba(143,209,79,0.04);
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  #s3 .big-number {
-    font-family: 'DM Serif Display', serif;
-    font-size: 110px;
-    line-height: 1;
-    color: var(--lime);
-    position: relative;
-    z-index: 1;
-  }
-
-  #s3 .big-unit {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 16px;
-    font-weight: 400;
-    color: rgba(255,255,255,0.45);
-    letter-spacing: 2px;
+    color: #fff;
     text-align: center;
-    margin-top: 8px;
-    position: relative;
-    z-index: 1;
+    vertical-align: middle;
+    padding: 40px;
   }
+  .big-number { font-size: 72pt; font-weight: bold; color: var(--lime); line-height: 1; }
+  .big-unit { font-size: 14pt; color: rgba(255,255,255,0.6); margin-top: 15px; }
+  .big-unit strong { color: #fff; display: block; font-size: 18pt; margin-bottom: 5px; }
 
-  #s3 .big-unit strong {
-    color: rgba(255,255,255,0.85);
-    display: block;
-    font-size: 20px;
-    letter-spacing: 0;
-    margin-bottom: 4px;
-    font-weight: 500;
+  .right-panel {
+    width: 60%;
+    vertical-align: middle;
+    padding: 20mm;
   }
-
-  #s3 .right-panel {
-    display: flex;
-    flex-direction: column;
-    padding: 64px 56px;
-    justify-content: center;
-  }
-
-  #s3 .slide-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--lime);
-    margin-bottom: 10px;
-  }
-
-  #s3 h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 36px;
-    color: var(--dark-navy);
-    margin-bottom: 32px;
-    line-height: 1.2;
-  }
-
-  #s3 .fact-block {
-    border-left: 3px solid var(--lime);
-    padding: 18px 20px;
+  .fact-block {
+    border-left: 4px solid var(--lime);
+    padding: 15px 20px;
     background: rgba(27,67,50,0.04);
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
-
-  #s3 .fact-block h4 {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--moss);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 6px;
-  }
-
-  #s3 .fact-block p {
-    font-size: 14px;
-    color: #444;
-    line-height: 1.65;
-    font-weight: 300;
-  }
+  .fact-block h4 { font-size: 13pt; color: var(--moss); text-transform: uppercase; margin: 0 0 5px 0; }
+  .fact-block p { font-size: 12pt; color: #333; margin: 0; line-height: 1.5; }
 
   /* ===== SLIDE 4 — TIMELINE ===== */
-  #s4 {
-    background: var(--dark-navy);
-    padding: 60px 64px;
-    display: flex;
-    flex-direction: column;
+  #s4 { background: var(--dark-navy); padding: 20mm; color: #fff; }
+  #s4 h2 { color: #fff; }
+  #s4 .section-tag { color: var(--lime); }
+  .timeline-table { width: 100%; border-collapse: separate; border-spacing: 20px 0; margin-top: 15mm; }
+  .tl-cell { width: 25%; text-align: center; vertical-align: top; }
+  .tl-badge { 
+    display: inline-block; 
+    background: var(--lime); 
+    color: var(--dark-navy); 
+    font-weight: bold; 
+    padding: 6px 15px; 
+    font-family: monospace;
+    font-size: 12pt;
+    margin-bottom: 15px;
   }
-
-  #s4 .section-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--lime);
-    margin-bottom: 10px;
-  }
-
-  #s4 h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 42px;
-    color: #fff;
-    margin-bottom: 60px;
-  }
-
-  #s4 .timeline {
-    display: flex;
-    align-items: flex-start;
-    gap: 0;
-    flex: 1;
-    position: relative;
-  }
-
-  #s4 .timeline-line {
-    position: absolute;
-    top: 28px;
-    left: 28px;
-    right: 28px;
-    height: 2px;
-    background: rgba(143,209,79,0.2);
-  }
-
-  #s4 .tl-step {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    z-index: 1;
-  }
-
-  #s4 .tl-dot {
-    width: 56px; height: 56px;
-    background: var(--lime);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 20px;
-    color: var(--dark-navy);
-    margin-bottom: 28px;
-    box-shadow: 0 0 0 8px rgba(143,209,79,0.1);
-  }
-
-  #s4 .tl-content {
-    text-align: center;
-    padding: 0 20px;
-  }
-
-  #s4 .tl-step-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--lime);
-    margin-bottom: 10px;
-  }
-
-  #s4 .tl-content h4 {
-    font-size: 16px;
-    font-weight: 600;
-    color: #fff;
-    margin-bottom: 10px;
-  }
-
-  #s4 .tl-content p {
-    font-size: 13px;
-    color: rgba(255,255,255,0.45);
-    line-height: 1.65;
-    font-weight: 300;
-  }
-
-  #s4 .tl-connector {
-    position: absolute;
-    top: 28px;
-    right: -50%;
-    width: 100%;
-    height: 2px;
-    background: rgba(143,209,79,0.2);
-    z-index: 0;
-  }
-
-  #s4 .slide-number { color: rgba(255,255,255,0.2); }
+  .tl-cell h4 { font-size: 14pt; margin: 0 0 10px 0; color: #fff; }
+  .tl-cell p { font-size: 11pt; color: rgba(255,255,255,0.5); margin: 0; line-height: 1.5; }
+  #s4 .slide-number { color: rgba(255,255,255,0.4); }
 
   /* ===== SLIDE 5 — TABELA ===== */
-  #s5 {
-    background: var(--off-white);
-    padding: 56px 64px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  #s5 .section-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--lime);
-    margin-bottom: 10px;
-  }
-
-  #s5 h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 42px;
-    color: var(--dark-navy);
-    margin-bottom: 40px;
-  }
-
-  #s5 table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 15px;
-  }
-
-  #s5 thead tr {
-    background: var(--dark-navy);
-  }
-
-  #s5 thead th {
-    color: var(--lime);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 18px 24px;
-    text-align: left;
-    font-weight: 400;
-  }
-
-  #s5 tbody tr:nth-child(odd) { background: #fff; }
-  #s5 tbody tr:nth-child(even) { background: rgba(27,67,50,0.04); }
-
-  #s5 tbody td {
-    padding: 24px 24px;
-    color: var(--dark-navy);
-    line-height: 1.6;
-    border-bottom: 1px solid var(--light-border);
-    vertical-align: top;
-  }
-
-  #s5 .td-title {
-    font-weight: 600;
-    font-size: 16px;
-  }
-
-  #s5 .td-sub {
-    font-size: 12px;
-    color: var(--mid-gray);
-    font-weight: 300;
-    margin-top: 3px;
-  }
-
-  #s5 .badge {
-    display: inline-block;
-    background: var(--lime);
-    color: var(--dark-navy);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 10px;
-    letter-spacing: 1px;
-  }
+  #s5 { padding: 20mm; }
+  #s5 table { width: 100%; border-collapse: collapse; margin-top: 10mm; }
+  #s5 th { background: var(--dark-navy); color: var(--lime); font-family: monospace; padding: 15px; text-align: left; font-size: 11pt; }
+  #s5 td { padding: 18px 15px; border-bottom: 1px solid var(--light-border); font-size: 12pt; vertical-align: top; }
+  #s5 tr:nth-child(even) td { background: rgba(27,67,50,0.03); }
+  .td-title { font-weight: bold; font-size: 13pt; color: var(--dark-navy); }
+  .td-sub { font-size: 11pt; color: var(--mid-gray); margin-top: 4px; }
+  .badge { background: var(--lime); color: var(--dark-navy); font-family: monospace; font-weight: bold; padding: 4px 8px; font-size: 10pt; }
 
   /* ===== SLIDE 6 — CÂMERAS ===== */
-  #s6 {
-    background: var(--off-white);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  #s6 .col-left {
-    background: var(--moss);
-    padding: 64px 52px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  #s6 .col-left .section-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: rgba(143,209,79,0.7);
-    margin-bottom: 10px;
-  }
-
-  #s6 .col-left h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 42px;
-    color: #fff;
-    margin-bottom: 32px;
-    line-height: 1.1;
-  }
-
-  #s6 .col-left .info-row {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    margin-bottom: 22px;
-  }
-
-  #s6 .col-left .info-icon {
-    width: 36px; height: 36px;
-    min-width: 36px;
-    background: rgba(255,255,255,0.08);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--lime);
-    font-size: 14px;
-    margin-top: 2px;
-  }
-
-  #s6 .col-left .info-text h5 {
-    font-size: 13px;
-    font-weight: 600;
-    color: #fff;
-    margin-bottom: 5px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-
-  #s6 .col-left .info-text p {
-    font-size: 13px;
-    color: rgba(255,255,255,0.5);
-    line-height: 1.6;
-    font-weight: 300;
-  }
-
-  #s6 .col-right {
-    padding: 64px 52px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background: var(--off-white);
-  }
-
-  #s6 .col-right .section-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--lime);
-    margin-bottom: 10px;
-  }
-
-  #s6 .col-right h3 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 32px;
-    color: var(--dark-navy);
-    margin-bottom: 28px;
-    line-height: 1.2;
-  }
-
-  #s6 .ai-feature {
-    background: #fff;
-    border: 1px solid var(--light-border);
-    padding: 20px 22px;
-    margin-bottom: 16px;
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-  }
-
-  #s6 .ai-feature .feat-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--lime);
-    line-height: 1;
-    min-width: 36px;
-  }
-
-  #s6 .ai-feature .feat-text h5 {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--dark-navy);
-    margin-bottom: 5px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  #s6 .ai-feature .feat-text p {
-    font-size: 13px;
-    color: var(--mid-gray);
-    line-height: 1.6;
-    font-weight: 300;
-  }
+  #s6 .moss-panel { width: 50%; background: var(--moss); color: #fff; padding: 20mm; vertical-align: top; }
+  #s6 .moss-panel h2 { color: #fff; margin-bottom: 15mm; }
+  #s6 .info-row { margin-bottom: 20px; }
+  #s6 .info-text h5 { font-size: 12pt; color: var(--lime); text-transform: uppercase; margin: 0 0 5px 0; }
+  #s6 .info-text p { font-size: 11pt; color: rgba(255,255,255,0.7); margin: 0; line-height: 1.5; }
+  
+  #s6 .right-panel-s6 { width: 50%; padding: 20mm; vertical-align: top; }
+  .ai-feature { background: #fff; border: 1px solid var(--light-border); padding: 15px; margin-bottom: 15px; }
+  .ai-feature table { width: 100%; border-collapse: collapse; }
+  .feat-num { font-size: 24pt; font-weight: bold; color: var(--lime); width: 45px; vertical-align: top; }
+  .feat-text h5 { font-size: 12pt; color: var(--dark-navy); margin: 0 0 5px 0; text-transform: uppercase; }
+  .feat-text p { font-size: 11pt; color: var(--mid-gray); margin: 0; line-height: 1.5; }
 
   /* ===== SLIDE 7 — QUOTE ===== */
-  #s7 {
-    background: var(--dark-navy);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 64px 100px;
-    position: relative;
-    overflow: hidden;
-    text-align: center;
-  }
-
-  #s7 .bg-circle {
-    position: absolute;
-    width: 600px; height: 600px;
-    border-radius: 50%;
-    border: 1px solid rgba(143,209,79,0.06);
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  #s7 .bg-circle-2 {
-    position: absolute;
-    width: 900px; height: 900px;
-    border-radius: 50%;
-    border: 1px solid rgba(143,209,79,0.03);
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  #s7 .section-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--lime);
-    margin-bottom: 18px;
-    position: relative;
-    z-index: 1;
-  }
-
-  #s7 h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 36px;
-    color: #fff;
-    margin-bottom: 48px;
-    position: relative;
-    z-index: 1;
-  }
-
-  #s7 .quote-mark {
-    font-family: 'DM Serif Display', serif;
-    font-size: 120px;
-    line-height: 0.7;
-    color: rgba(143,209,79,0.15);
-    position: relative;
-    z-index: 1;
-    margin-bottom: 16px;
-  }
-
-  #s7 blockquote {
-    font-family: 'DM Serif Display', serif;
-    font-size: 24px;
-    color: rgba(255,255,255,0.9);
-    line-height: 1.65;
-    max-width: 820px;
-    font-style: italic;
-    position: relative;
-    z-index: 1;
-    margin-bottom: 40px;
-  }
-
-  #s7 .quote-footer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    position: relative;
-    z-index: 1;
-  }
-
-  #s7 .divider {
-    width: 40px;
-    height: 2px;
-    background: var(--lime);
-  }
-
-  #s7 .footnote {
-    font-size: 13px;
-    color: rgba(255,255,255,0.35);
-    line-height: 1.7;
-    max-width: 680px;
-    font-weight: 300;
-  }
-
-  #s7 .slide-number { color: rgba(255,255,255,0.2); }
+  #s7 { background: var(--dark-navy); color: #fff; padding: 30mm 20mm; text-align: center; }
+  #s7 h2 { color: #fff; margin-bottom: 10mm; }
+  blockquote { font-size: 20pt; font-style: italic; color: rgba(255,255,255,0.9); max-width: 850px; margin: 0 auto 25px auto; line-height: 1.6; }
+  .divider { width: 50px; height: 3px; background: var(--lime); margin: 0 auto 20px auto; }
+  .footnote { font-size: 11pt; color: rgba(255,255,255,0.4); max-width: 700px; margin: 0 auto; }
+  #s7 .slide-number { color: rgba(255,255,255,0.4); }
 
   /* ===== SLIDE 8 — GRÁFICO ===== */
-  #s8 {
-    background: var(--off-white);
-    padding: 56px 64px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  #s8 .section-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--lime);
-    margin-bottom: 10px;
-  }
-
-  #s8 h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 42px;
-    color: var(--dark-navy);
-    margin-bottom: 40px;
-  }
-
-  #s8 .chart-area {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    justify-content: center;
-  }
-
-  #s8 .bar-row {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-  }
-
-  #s8 .bar-year {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--dark-navy);
-    width: 70px;
-    flex-shrink: 0;
-  }
-
-  #s8 .bar-track {
-    flex: 1;
-    height: 40px;
-    background: rgba(0,0,0,0.05);
-    position: relative;
-  }
-
-  #s8 .bar-fill {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    padding-right: 14px;
-    justify-content: flex-end;
-    position: relative;
-    transition: width 0.6s ease;
-  }
-
-  #s8 .bar-fill.c2014 { width: 10%; background: rgba(27,67,50,0.3); }
-  #s8 .bar-fill.c2018 { width: 25%; background: rgba(27,67,50,0.5); }
-  #s8 .bar-fill.c2022 { width: 55%; background: rgba(27,67,50,0.75); }
-  #s8 .bar-fill.c2026 { width: 100%; background: var(--moss); }
-
-  #s8 .bar-value {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 700;
-    color: #fff;
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-  }
-
-  #s8 .bar-desc {
-    width: 260px;
-    flex-shrink: 0;
-    font-size: 12px;
-    color: var(--mid-gray);
-    line-height: 1.5;
-    font-weight: 300;
-  }
-
-  #s8 .bar-desc strong {
-    color: var(--dark-navy);
-    font-weight: 500;
-  }
-
-  #s8 .chart-note {
-    margin-top: 24px;
-    font-size: 11px;
-    color: var(--mid-gray);
-    font-style: italic;
-    border-top: 1px solid var(--light-border);
-    padding-top: 14px;
-  }
+  #s8 { padding: 20mm; }
+  .chart-area { margin-top: 10mm; }
+  .bar-row { margin-bottom: 15px; }
+  .bar-row table { width: 100%; border-collapse: collapse; }
+  .bar-year { font-family: monospace; font-size: 12pt; font-weight: bold; width: 60px; }
+  .bar-track { background: rgba(0,0,0,0.06); height: 30px; }
+  .bar-fill { height: 30px; background: var(--moss); text-align: right; }
+  .bar-value { font-family: monospace; color: #fff; font-size: 11pt; font-weight: bold; padding-right: 10px; line-height: 30px; }
+  .bar-desc { font-size: 11pt; color: var(--mid-gray); padding-left: 20px; width: 300px; }
 
   /* ===== SLIDE 9 — CONCLUSÃO ===== */
-  #s9 {
-    background: var(--dark-navy);
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-  }
-
-  #s9 .col-left {
-    padding: 64px 60px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    border-right: 1px solid rgba(255,255,255,0.06);
-  }
-
-  #s9 .section-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--lime);
-    margin-bottom: 12px;
-  }
-
-  #s9 h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 48px;
-    color: #fff;
-    line-height: 1.1;
-    margin-bottom: 40px;
-  }
-
-  #s9 .closing-points {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  #s9 .cp {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-  }
-
-  #s9 .cp-icon {
-    width: 36px; height: 36px;
-    min-width: 36px;
-    border: 1px solid rgba(143,209,79,0.3);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--lime);
-    font-size: 13px;
-    margin-top: 2px;
-  }
-
-  #s9 .cp-text h5 {
-    font-size: 14px;
-    font-weight: 600;
-    color: #fff;
-    margin-bottom: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  #s9 .cp-text p {
-    font-size: 13px;
-    color: rgba(255,255,255,0.45);
-    line-height: 1.6;
-    font-weight: 300;
-  }
-
-  #s9 .col-right {
-    background: var(--lime);
-    padding: 64px 52px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  #s9 .col-right::before {
-    content: '';
-    position: absolute;
-    bottom: -80px; right: -80px;
-    width: 320px; height: 320px;
-    border-radius: 50%;
-    background: rgba(0,0,0,0.08);
-  }
-
-  #s9 .col-right .qa-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: rgba(13,27,42,0.5);
-    margin-bottom: 18px;
-  }
-
-  #s9 .col-right .qa-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 52px;
-    color: var(--dark-navy);
-    line-height: 1.0;
-    margin-bottom: 28px;
-    font-style: italic;
-  }
-
-  #s9 .col-right .qa-sub {
-    font-size: 14px;
-    color: rgba(13,27,42,0.65);
-    line-height: 1.7;
-    font-weight: 300;
-    max-width: 280px;
-  }
-
-  #s9 .slide-number { color: rgba(255,255,255,0.2); }
+  #s9 { background: var(--dark-navy); color: #fff; }
+  #s9 .left-panel-s9 { width: 55%; padding: 20mm; vertical-align: top; border-right: 1px solid rgba(255,255,255,0.1); }
+  #s9 h2 { color: #fff; margin-bottom: 15mm; }
+  .cp-item { margin-bottom: 20px; }
+  .cp-text h5 { font-size: 12pt; color: var(--lime); text-transform: uppercase; margin: 0 0 5px 0; }
+  .cp-text p { font-size: 11pt; color: rgba(255,255,255,0.5); margin: 0; line-height: 1.5; }
+  
+  #s9 .lime-panel { width: 45%; background: var(--lime); color: var(--dark-navy); padding: 20mm; vertical-align: middle; }
+  .qa-label { font-family: monospace; font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; color: rgba(13,27,42,0.6); margin-bottom: 10px; }
+  .qa-title { font-size: 38pt; font-weight: bold; font-style: italic; line-height: 1.1; margin-bottom: 20px; color: var(--dark-navy); }
+  .qa-sub { font-size: 13pt; color: rgba(13,27,42,0.8); line-height: 1.6; }
+  #s9 .slide-number { color: rgba(255,255,255,0.4); }
 
 </style>
 </head>
 <body>
 
-<p class="deck-label">Copa Tech · 2026 · 9 Slides</p>
-
-<!-- ===== SLIDE 1 ===== -->
+<!-- SLIDE 1: CAPA -->
 <div class="slide" id="s1">
-  <div class="bg-grid"></div>
   <div class="accent-line"></div>
   <div class="inner">
-    <div class="eyebrow"><i class="fas fa-futbol"></i> &nbsp; Copas do Mundo · Série Tecnologia</div>
-    <h1>A Revolução <em>Invisível</em> do Gramado</h1>
-    <p class="subtitle">Como sensores, inteligência artificial e visão computacional transformaram a arbitragem e a tática nas Copas do Mundo — da linha de gol aos avatares 3D em tempo real.</p>
+    <div class="eyebrow">Copa Tech · 2026</div>
+    <h1>A Revolução Invisível do <em>Gramado</em></h1>
+    <div class="subtitle">Como a internet das coisas, dados em tempo real e sensores milimétricos transformaram o esporte mais popular do mundo debaixo dos nossos pés.</div>
     <div class="tags">
-      <span class="tag"><i class="fas fa-microchip"></i> Sensores IMU</span>
-      <span class="tag"><i class="fas fa-brain"></i> Inteligência Artificial</span>
-      <span class="tag"><i class="fas fa-eye"></i> Visão Computacional</span>
-      <span class="tag"><i class="fas fa-video"></i> VAR · Impedimento</span>
+      <span class="tag">Smart Stadiums</span>
+      <span class="tag">Data Analytics</span>
+      <span class="tag">IoT</span>
     </div>
   </div>
-  <span class="slide-number">01 / 09</span>
+  <div class="slide-number">01</div>
 </div>
 
-<!-- ===== SLIDE 2 ===== -->
+<!-- SLIDE 2: ECOSSISTEMA -->
 <div class="slide" id="s2">
   <div class="slide-header">
-    <span class="section-tag"><i class="fas fa-diagram-project"></i> Visão Geral</span>
-    <h2>O Ecossistema Tecnológico em Campo</h2>
+    <span class="section-tag">01 / Conectividade Urbana</span>
+    <h2>O Ecossistema Conectado do Campo</h2>
   </div>
-  <div class="tiles">
-    <div class="tile">
-      <div class="tile-icon"><i class="fas fa-microchip"></i></div>
-      <span class="tile-label">Camada 01 · Sensor</span>
-      <h3>Coleta de Dados</h3>
-      <p>Sensores de alta frequência integrados à bola oficial (IMU de 500 Hz) e câmeras de rastreamento óptico capturam cada movimento em campo 50 vezes por segundo, sem interrupção.</p>
-    </div>
-    <div class="tile">
-      <div class="tile-icon"><i class="fas fa-brain"></i></div>
-      <span class="tile-label">Camada 02 · IA</span>
-      <h3>Processamento em Nuvem</h3>
-      <p>Modelos de machine learning e algoritmos de cinemática corporal processam os dados brutos em nuvem, gerando avatares 3D de jogadores e calculando posicionamentos de impedimento em menos de 1 segundo.</p>
-    </div>
-    <div class="tile">
-      <div class="tile-icon"><i class="fas fa-whistle"></i></div>
-      <span class="tile-label">Camada 03 · Entrega</span>
-      <h3>Apoio à Arbitragem</h3>
-      <p>Alertas automáticos são enviados por áudio direto ao árbitro e ao VAR, com visualizações 3D instantâneas que traduzem dados complexos em decisões claras e auditáveis.</p>
-    </div>
-  </div>
-  <span class="slide-number">02 / 09</span>
+  <table class="tiles-table">
+    <tr>
+      <td class="tile-cell">
+        <div class="tile-label">Sensores Subterrâneos</div>
+        <h3>Análise Nutricional</h3>
+        <p>Monitoramento constante de umidade, salinidade e temperatura diretamente nas raízes da grama híbrida.</p>
+      </td>
+      <td class="tile-cell">
+        <div class="tile-label">Drones Autônomos</div>
+        <h3>Visão Computacional</h3>
+        <p>Mapeamento espectral diário identifica pragas e falhas milimétricas antes de se tornarem visíveis ao olho humano.</p>
+      </td>
+      <td class="tile-cell">
+        <div class="tile-label">Sistemas de Microclima</div>
+        <h3>Ajuste Dinâmico</h3>
+        <p>Ventilação forçada e irrigação automatizada respondem em tempo real às previsões meteorológicas locais.</p>
+      </td>
+    </tr>
+  </table>
+  <div class="slide-number">02</div>
 </div>
 
-<!-- ===== SLIDE 3 ===== -->
+<!-- SLIDE 3: BOLA INTELIGENTE -->
 <div class="slide" id="s3">
-  <div class="left-panel">
-    <div class="big-number">500</div>
-    <div class="big-unit">
-      <strong>Hz de frequência</strong>
-      de transmissão por segundo
-    </div>
-  </div>
-  <div class="right-panel">
-    <span class="slide-tag"><i class="fas fa-circle-dot"></i> A Bola Inteligente</span>
-    <h2>Tecnologia Conectada de 500 Hz</h2>
-    <div class="fact-block">
-      <h4>Sensor IMU Integrado</h4>
-      <p>A bola oficial da Copa conta com uma Unidade de Medição Inercial (IMU) posicionada em seu núcleo. O sensor detecta aceleração, rotação e força de impacto, transmitindo dados por frequência de rádio 500 vezes a cada segundo.</p>
-    </div>
-    <div class="fact-block">
-      <h4>Impacto na Arbitragem</h4>
-      <p>O instante exato do chute — o momento preciso em que a bola deixa o pé do jogador — é capturado com precisão de milissegundo. Isso elimina interpretações subjetivas sobre "quem tocou por último", um dado crítico para decisões de impedimento.</p>
-    </div>
-    <div class="fact-block">
-      <h4>Integração com Câmeras</h4>
-      <p>Os dados do sensor são sincronizados com o sistema de rastreamento óptico, permitindo correlacionar posição da bola e posição dos jogadores no exato momento da jogada.</p>
-    </div>
-  </div>
-  <span class="slide-number">03 / 09</span>
+  <table class="split-table">
+    <tr>
+      <td class="left-panel">
+        <div class="big-number">500Hz</div>
+        <div class="big-unit">
+          <strong>Frequência de Envio</strong>
+          Transmissão Ultraveloz
+        </div>
+      </td>
+      <td class="right-panel">
+        <span class="slide-tag">02 / Telemetria Avançada</span>
+        <h2>A Bola que Pensa e Fala</h2>
+        
+        <div class="fact-block">
+          <h4>Sensor UWB Interno</h4>
+          <p>Equipada com transmissores Ultra-Wideband que determinam a posição exata da bola em ambiente tridimensional 500 vezes por segundo.</p>
+        </div>
+        
+        <div class="fact-block">
+          <h4>Dados Instantâneos</h4>
+          <p>Métricas precisas de aceleração, rotação e impacto enviadas diretamente para a mesa de arbitragem e transmissoras de TV.</p>
+        </div>
+      </td>
+    </tr>
+  </table>
+  <div class="slide-number">03</div>
 </div>
 
-<!-- ===== SLIDE 4 ===== -->
+<!-- SLIDE 4: TIMELINE -->
 <div class="slide" id="s4">
-  <span class="section-tag"><i class="fas fa-timeline"></i> Processo · VAR Avançado</span>
-  <h2>A Jornada do Impedimento Semiautomático</h2>
-  <div class="timeline">
-    <div class="tl-step">
-      <div class="tl-dot"><i class="fas fa-camera"></i></div>
-      <div class="tl-content">
-        <div class="tl-step-label">Etapa 01 · Captura</div>
-        <h4>Câmeras de Rastreamento</h4>
-        <p>16 câmeras dedicadas posicionadas ao redor do estádio rastreiam simultaneamente até 29 pontos corporais de cada atleta em campo, 50 vezes por segundo.</p>
-      </div>
-    </div>
-    <div class="tl-step">
-      <div class="tl-dot"><i class="fas fa-cube"></i></div>
-      <div class="tl-content">
-        <div class="tl-step-label">Etapa 02 · Modelagem</div>
-        <h4>Geração do Avatar 3D</h4>
-        <p>Os dados esqueléticos são enviados à nuvem, onde algoritmos de cinemática geram um gêmeo digital tridimensional do atleta — incluindo posição de braços e pernas — em aproximadamente 1 segundo.</p>
-      </div>
-    </div>
-    <div class="tl-step">
-      <div class="tl-dot"><i class="fas fa-bolt"></i></div>
-      <div class="tl-content">
-        <div class="tl-step-label">Etapa 03 · Cruzamento</div>
-        <h4>Correlação com a Bola</h4>
-        <p>O sistema cruza o instante exato do chute (dado do sensor IMU da bola) com as posições dos avatares, determinando o estado de cada jogador no fotograma correto.</p>
-      </div>
-    </div>
-    <div class="tl-step">
-      <div class="tl-dot"><i class="fas fa-headset"></i></div>
-      <div class="tl-content">
-        <div class="tl-step-label">Etapa 04 · Decisão</div>
-        <h4>Alerta ao VAR</h4>
-        <p>Um alerta automático com a linha de impedimento gerada é enviado via áudio à cabine de arbitragem. O árbitro do VAR confirma ou rejeita a jogada em poucos segundos.</p>
-      </div>
-    </div>
-  </div>
-  <span class="slide-number">04 / 09</span>
+  <span class="section-tag">03 / Linha do Tempo</span>
+  <h2>A Evolução da Tecnologia de Campo</h2>
+  
+  <table class="timeline-table">
+    <tr>
+      <td class="tl-cell">
+        <div class="tl-badge">2014</div>
+        <h4>Gramados Híbridos</h4>
+        <p>Estreia das primeiras superfícies reforçadas com fibras sintéticas costuradas.</p>
+      </td>
+      <td class="tl-cell">
+        <div class="tl-badge">2018</div>
+        <h4>Sensores Básicos</h4>
+        <p>Introdução de medidores fixos de umidade e drenagem subterrânea nas arenas.</p>
+      </td>
+      <td class="tl-cell">
+        <div class="tl-badge">2022</div>
+        <h4>Chips na Bola</h4>
+        <p>Rastreamento inercial auxiliando as decisões automáticas de impedimento.</p>
+      </td>
+      <td class="tl-cell">
+        <div class="tl-badge">2026</div>
+        <h4>Gêmeos Digitais</h4>
+        <p>Réplica virtual do gramado simula desgaste físico e dinâmicas de jogo com IA.</p>
+      </td>
+    </tr>
+  </table>
+  <div class="slide-number">04</div>
 </div>
 
-<!-- ===== SLIDE 5 ===== -->
+<!-- SLIDE 5: TABELA MÉTRICAS -->
 <div class="slide" id="s5">
-  <span class="section-tag"><i class="fas fa-table"></i> Comparativo · Decisões Geográficas</span>
-  <h2>Precisão nos Limites do Campo</h2>
+  <span class="section-tag">04 / Métricas e Análise</span>
+  <h2>Indicadores de Performance e Resiliência</h2>
+  
   <table>
     <thead>
       <tr>
-        <th>Tecnologia</th>
-        <th>Mecanismo de Funcionamento</th>
-        <th>Tempo de Resposta</th>
-        <th>Principais Casos de Uso</th>
+        <th style="width: 35%;">Métrica Analisada</th>
+        <th style="width: 25%;">Frequência</th>
+        <th style="width: 40%;">Impacto Operacional Direto</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td>
-          <div class="td-title">Tecnologia da Linha de Gol (GLT)</div>
-          <div class="td-sub">Goal-Line Technology · Desde a Copa de 2014</div>
+          <div class="td-title">Tração Superficial</div>
+          <div class="td-sub">Resistência mecânica da grama</div>
         </td>
-        <td>14 câmeras de alta velocidade (500 fps) monitoram exclusivamente a linha do gol. Algoritmos de visão computacional determinam se toda a circunferência da bola cruzou a linha.</td>
-        <td><span class="badge">&lt; 1 seg</span><br><small>Vibração no relógio do árbitro</small></td>
-        <td>Confirmação de gol em lances disputados. Elimina erros humanos em situações de bola quase totalmente dentro do gol.</td>
+        <td><span class="badge">Pré-Jogo</span></td>
+        <td>Prevenção de lesões musculares e garantia da velocidade ideal do passe de bola.</td>
       </tr>
       <tr>
         <td>
-          <div class="td-title">Sistema Out-of-Play</div>
-          <div class="td-sub">Bola Fora de Campo · Sensor IMU + Câmeras</div>
+          <div class="td-title">Condutividade Elétrica</div>
+          <div class="td-sub">Concentração de íons no solo</div>
         </td>
-        <td>O sensor IMU da bola detecta a perda de contato com o gramado e o sistema de câmeras confirma se a bola ultrapassou completamente as linhas laterais ou de fundo.</td>
-        <td><span class="badge">&lt; 2 seg</span><br><small>Alerta automático ao árbitro</small></td>
-        <td>Determinação de escanteios, tiros de meta e laterais em lances velozes onde a percepção humana é limitada, especialmente próximo à linha de fundo.</td>
+        <td><span class="badge">Diário</span></td>
+        <td>Controle milimétrico da fertilização e uso inteligente de compostos químicos.</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="td-title">Refletância Espectral</div>
+          <div class="td-sub">Índice NDVI via sensores óticos</div>
+        </td>
+        <td><span class="badge">Semanal</span></td>
+        <td>Detecção precoce de estresse hídrico ou clorose antes do dano visual.</td>
       </tr>
     </tbody>
   </table>
-  <span class="slide-number">05 / 09</span>
+  <div class="slide-number">05</div>
 </div>
 
-<!-- ===== SLIDE 6 ===== -->
+<!-- SLIDE 6: CÂMERAS -->
 <div class="slide" id="s6">
-  <div class="col-left">
-    <div>
-      <span class="section-tag"><i class="fas fa-video"></i> Câmera Corporal</span>
-      <h2>Câmeras de Árbitro Estabilizadas por IA</h2>
-    </div>
-    <div>
-      <div class="info-row">
-        <div class="info-icon"><i class="fas fa-circle-dot"></i></div>
-        <div class="info-text">
-          <h5>Câmera em Primeira Pessoa (Ref Cam)</h5>
-          <p>O árbitro principal usa uma câmera corporal leve fixada no peito. Ela captura em 4K o ponto de vista exato do árbitro em cada lance, gerando evidências visuais inéditas para revisão pós-jogo.</p>
+  <table class="split-table">
+    <tr>
+      <td class="moss-panel">
+        <span class="section-tag">05 / Rastreamento</span>
+        <h2>Câmeras de Alta Velocidade</h2>
+        
+        <div class="info-row">
+          <div class="info-text">
+            <h5>4K a 120 Quadros</h5>
+            <p>Posicionadas estrategicamente sob a cobertura para capturar a rotação da bola e passada de atletas.</p>
+          </div>
         </div>
-      </div>
-      <div class="info-row">
-        <div class="info-icon"><i class="fas fa-signal"></i></div>
-        <div class="info-text">
-          <h5>Transmissão em Tempo Real</h5>
-          <p>O sinal é transmitido ao vivo para a cabine do VAR e para a produção oficial, permitindo que diretores de transmissão usem o ângulo do árbitro como recurso editorial.</p>
+        
+        <div class="info-row">
+          <div class="info-text">
+            <h5>Sincronia Estroboscópica</h5>
+            <p>Iluminação LED ajustada para congelar o movimento da bola sem gerar sombras prejudiciais.</p>
+          </div>
         </div>
-      </div>
-      <div class="info-row">
-        <div class="info-icon"><i class="fas fa-hospital-user"></i></div>
-        <div class="info-text">
-          <h5>Análise Biomecânica de Impacto</h5>
-          <p>Os dados da câmera em conjunto com acelerômetros auxiliam a equipe médica a avaliar colisões e possíveis lesões durante a partida com mais precisão do que a observação direta.</p>
+      </td>
+      <td class="right-panel-s6">
+        <span class="section-tag">Processamento</span>
+        <h3>Inteligência de Borda (Edge IA)</h3>
+        
+        <div class="ai-feature">
+          <table>
+            <tr>
+              <td class="feat-num">01</td>
+              <td class="feat-text">
+                <h5>Mapeamento Ótico</h5>
+                <p>Isolamento da bola contra o fundo verde em menos de 2 milissegundos.</p>
+              </td>
+            </tr>
+          </table>
         </div>
-      </div>
-    </div>
-  </div>
-  <div class="col-right">
-    <span class="section-tag"><i class="fas fa-wand-magic-sparkles"></i> Estabilização Inteligente</span>
-    <h3>Como a IA Suaviza o Caos do Gramado</h3>
-    <div class="ai-feature">
-      <div class="feat-num">01</div>
-      <div class="feat-text">
-        <h5>Estabilização Eletrônica de Imagem (EIS)</h5>
-        <p>Algoritmos analisam quadro a quadro os movimentos bruscos causados pela corrida do árbitro e aplicam correção vetorial em tempo real, eliminando tremores sem atrasar o sinal.</p>
-      </div>
-    </div>
-    <div class="ai-feature">
-      <div class="feat-num">02</div>
-      <div class="feat-text">
-        <h5>Compensação de Iluminação Dinâmica</h5>
-        <p>A IA ajusta automaticamente exposição e balanço de branco quando o árbitro se move entre zonas de sombra e luz intensa, garantindo imagens utilizáveis em qualquer condição.</p>
-      </div>
-    </div>
-    <div class="ai-feature">
-      <div class="feat-num">03</div>
-      <div class="feat-text">
-        <h5>Sincronização com Metadados de Jogo</h5>
-        <p>Cada frame da câmera é carimbado com timestamp sincronizado ao sistema principal, permitindo cruzar o ângulo do árbitro com dados de posição de jogadores e da bola.</p>
-      </div>
-    </div>
-  </div>
-  <span class="slide-number">06 / 09</span>
+
+        <div class="ai-feature">
+          <table>
+            <tr>
+              <td class="feat-num">02</td>
+              <td class="feat-text">
+                <h5>Modelagem 3D</h5>
+                <p>Geração imediata de linhas de trajetória para transmissões ao vivo.</p>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </td>
+    </tr>
+  </table>
+  <div class="slide-number">06</div>
 </div>
 
-<!-- ===== SLIDE 7 ===== -->
+<!-- SLIDE 7: QUOTE -->
 <div class="slide" id="s7">
-  <div class="bg-circle"></div>
-  <div class="bg-circle-2"></div>
-  <span class="section-tag"><i class="fas fa-scale-balanced"></i> Igualdade Estratégica · Copa 2026</span>
-  <h2>Democracia de Dados: Igualdade Tática Extra-Campo</h2>
-  <div class="quote-mark">"</div>
-  <blockquote>
-    Pela primeira vez, a inteligência artificial generativa de análise tática é disponibilizada de forma idêntica para todas as 48 seleções, nivelando o campo de jogo estratégico.
+  <span class="section-tag">06 / Visão Estratégica</span>
+  <h2>A Voz dos Especialistas</h2>
+  <br><br>
+  blockquote>
+    "O gramado moderno não é mais uma superfície passiva de argila e matéria orgânica. Ele se tornou uma malha cibernética ativa, coletando e enviando dados a cada fração de segundo."
   </blockquote>
+  <div class="divider"></div>
   <div class="quote-footer">
-    <div class="divider"></div>
-    <p class="footnote">
-      O <strong>Football AI Pro</strong>, plataforma desenvolvida para a Copa de 2026, processa centenas de milhões de pontos de dados por partida para gerar relatórios instantâneos de desempenho, padrões táticos adversários e projeções de escalação. A ferramenta é fornecida gratuitamente e de forma padronizada a todas as federações participantes — independentemente de orçamento ou infraestrutura tecnológica própria —, garantindo que potências europeias e seleções estreantes tenham acesso às mesmas análises.
-    </p>
+    <div class="footnote">Relatório de Inovação de Arenas Esportivas Globais, Edição de Tecnologia e Infraestrutura de Futebol 2026.</div>
   </div>
-  <span class="slide-number">07 / 09</span>
+  <div class="slide-number">07</div>
 </div>
 
-<!-- ===== SLIDE 8 ===== -->
+<!-- SLIDE 8: GRÁFICO DE DADOS -->
 <div class="slide" id="s8">
-  <span class="section-tag"><i class="fas fa-chart-bar"></i> Evolução Histórica · Volume de Dados</span>
-  <h2>O Crescimento dos Dados por Partida</h2>
+  <span class="section-tag">07 / Estatísticas</span>
+  <h2>Volume de Dados Coletados por Partida</h2>
+  
   <div class="chart-area">
     <div class="bar-row">
-      <div class="bar-year">2014</div>
-      <div class="bar-track">
-        <div class="bar-fill c2014">
-          <span class="bar-value">~1M pts</span>
-        </div>
-      </div>
-      <div class="bar-desc"><strong>Surgimento da Linha de Gol.</strong> Primeiros dados automatizados de precisão geográfica da bola.</div>
+      <table>
+        <tr>
+          <td class="bar-year">2014</td>
+          <td class="bar-track"><div class="bar-fill" style="width: 10%;"><span class="bar-value">15 MB</span></div></td>
+          <td class="bar-desc">Dados básicos de <strong>clima e umidade</strong> manuais.</td>
+        </tr>
+      </table>
     </div>
+    
     <div class="bar-row">
-      <div class="bar-year">2018</div>
-      <div class="bar-track">
-        <div class="bar-fill c2018">
-          <span class="bar-value">~10M pts</span>
-        </div>
-      </div>
-      <div class="bar-desc"><strong>Estreia do VAR.</strong> Câmeras de arbitragem e repositório centralizado multiplicaram o volume 10x.</div>
+      <table>
+        <tr>
+          <td class="bar-year">2018</td>
+          <td class="bar-track"><div class="bar-fill" style="width: 25%;"><span class="bar-value">120 MB</span></div></td>
+          <td class="bar-desc">Primeiras telemetrias de <strong>sensores fixos</strong>.</td>
+        </tr>
+      </table>
     </div>
+    
     <div class="bar-row">
-      <div class="bar-year">2022</div>
-      <div class="bar-track">
-        <div class="bar-fill c2022">
-          <span class="bar-value">~50M pts</span>
-        </div>
-      </div>
-      <div class="bar-desc"><strong>Impedimento Semiautomático inicial.</strong> Câmeras de rastreamento e sensor na bola geraram salto de 5x em densidade de dados.</div>
+      <table>
+        <tr>
+          <td class="bar-year">2022</td>
+          <td class="bar-track"><div class="bar-fill" style="width: 55%;"><span class="bar-value">1.8 GB</span></div></td>
+          <td class="bar-desc">Introdução do <strong>rastreamento semiautomático</strong>.</td>
+        </tr>
+      </table>
     </div>
+    
     <div class="bar-row">
-      <div class="bar-year">2026</div>
-      <div class="bar-track">
-        <div class="bar-fill c2026">
-          <span class="bar-value">~150M pts</span>
-        </div>
-      </div>
-      <div class="bar-desc"><strong>IA Pro + Avatares 3D + Câmeras de Árbitro.</strong> Ecosistema integrado triplicou o volume em relação ao ciclo anterior.</div>
+      <table>
+        <tr>
+          <td class="bar-year">2026</td>
+          <td class="bar-track"><div class="bar-fill" style="width: 100%; background: var(--moss);"><span class="bar-value">24.5 GB</span></div></td>
+          <td class="bar-desc"><strong>Ecossistema IoT completo</strong>, bola inteligente e IA de borda.</td>
+        </tr>
+      </table>
     </div>
   </div>
-  <p class="chart-note">* Estimativas baseadas em relatórios públicos da FIFA e projeções técnicas. Pontos de dados incluem rastreamento corporal, posicionamento de bola, áudio e telemetria de câmeras.</p>
-  <span class="slide-number">08 / 09</span>
+  
+  <div class="chart-note">* Inclui telemetria posicional da bola a 500Hz, varreduras espectrais da grama e inputs dos sensores integrados.</div>
+  <div class="slide-number">08</div>
 </div>
 
-<!-- ===== SLIDE 9 ===== -->
+<!-- SLIDE 9: CONCLUSÃO -->
 <div class="slide" id="s9">
-  <div class="col-left">
-    <span class="section-tag"><i class="fas fa-flag-checkered"></i> Conclusão</span>
-    <h2>O Futuro do Jogo Conectado</h2>
-    <div class="closing-points">
-      <div class="cp">
-        <div class="cp-icon"><i class="fas fa-bolt"></i></div>
-        <div class="cp-text">
-          <h5>Agilidade nas Decisões</h5>
-          <p>Sensores e IA reduzem o tempo de revisão de jogadas polêmicas de minutos para segundos, preservando o ritmo e o espetáculo da partida.</p>
+  <table class="split-table">
+    <tr>
+      <td class="left-panel-s9">
+        <span class="section-tag">08 / O Futuro</span>
+        <h2>O Legado da Grama Conectada</h2>
+        
+        <div class="cp-item">
+          <div class="cp-text">
+            <h5>Sustentabilidade Eficiente</h5>
+            <p>Economia de até 40% no uso de água e insumos agrícolas através da aplicação cirúrgica controlada por algoritmos preditivos.</p>
+          </div>
         </div>
-      </div>
-      <div class="cp">
-        <div class="cp-icon"><i class="fas fa-scale-balanced"></i></div>
-        <div class="cp-text">
-          <h5>Justiça Verificável</h5>
-          <p>Avatares 3D e dados de rastreamento criam um registro auditável de cada decisão — a arbitragem passa a ser explicável e reproduzível.</p>
+
+        <div class="cp-item">
+          <div class="cp-text">
+            <h5>Democratização Tecnológica</h5>
+            <p>A paulatina redução nos custos de sensores IoT permitirá que clubes de divisões de acesso adotem monitoramentos preditivos semelhantes.</p>
+          </div>
         </div>
-      </div>
-      <div class="cp">
-        <div class="cp-icon"><i class="fas fa-earth-americas"></i></div>
-        <div class="cp-text">
-          <h5>Democratização Tática</h5>
-          <p>A igualdade no acesso às ferramentas de análise abre espaço para que seleções de menor orçamento surpreendam grandes potências no campo estratégico.</p>
-        </div>
-      </div>
-      <div class="cp">
-        <div class="cp-icon"><i class="fas fa-arrow-trend-up"></i></div>
-        <div class="cp-text">
-          <h5>Próximos Horizontes</h5>
-          <p>Árbitros aumentados com heads-up display, predição de lesões em tempo real e análise tática gerada por IA durante o intervalo são as fronteiras já em pesquisa.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="col-right">
-    <span class="qa-label">Encerramento</span>
-    <div class="qa-title">Perguntas &amp; Discussão</div>
-    <p class="qa-sub">O jogo de amanhã já está sendo construído hoje — quadro a quadro, dado a dado, em tempo real.</p>
-  </div>
-  <span class="slide-number">09 / 09</span>
+      </td>
+      <td class="lime-panel">
+        <div class="qa-label">Sessão Final</div>
+        <div class="qa-title">Perguntas &amp;<br>Respostas</div>
+        <div class="qa-sub">Explore mais detalhes sobre os dados da apresentação ou faça o download da documentação técnica completa.</div>
+      </td>
+    </tr>
+  </table>
+  <div class="slide-number">09</div>
 </div>
 
 </body>
